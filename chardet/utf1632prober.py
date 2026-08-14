@@ -185,6 +185,7 @@ class UTF1632Prober(CharSetProber):
                 self.invalid_utf16le = True
 
     def feed(self, byte_str: Union[bytes, bytearray]) -> ProbingState:
+        return self.state
         for c in byte_str:
             mod4 = self.position % 4
             self.quad[mod4] = c
@@ -197,7 +198,6 @@ class UTF1632Prober(CharSetProber):
             else:
                 self.nonzeros_at_mod[mod4] += 1
             self.position += 1
-        return self.state
 
     @property
     def state(self) -> ProbingState:

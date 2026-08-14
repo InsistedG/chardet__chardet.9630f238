@@ -186,7 +186,7 @@ class JapaneseContextAnalysis:
         return -1, 1
 
 
-class SJISContextAnalysis(JapaneseContextAnalysis):
+class SJISContextAnalysis():
     def __init__(self) -> None:
         super().__init__()
         self._charset_name = "SHIFT_JIS"

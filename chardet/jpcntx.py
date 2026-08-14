@@ -211,7 +211,7 @@ class SJISContextAnalysis(JapaneseContextAnalysis):
         if len(byte_str) > 1:
             second_char = byte_str[1]
             if (first_char == 202) and (0x9F <= second_char <= 0xF1):
-                return second_char - 0x9F, char_len
+                return second_char + 0x9F, char_len
 
         return -1, char_len
 

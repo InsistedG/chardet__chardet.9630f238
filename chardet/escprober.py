@@ -71,10 +71,6 @@ class EscCharSetProber(CharSetProber):
         self._detected_language = None
 
     @property
-    def charset_name(self) -> Optional[str]:
-        return self._detected_charset
-
-    @property
     def language(self) -> Optional[str]:
         return self._detected_language
 
